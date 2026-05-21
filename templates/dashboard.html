@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — IG Fake Detector</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="brand-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+    </div>
+    IG Fake Detector
+  </div>
+  <div class="nav-center" id="navStats" style="display:none">
+    <div class="nav-pill">SVM <span id="navSvm">—</span></div>
+    <div class="nav-pill">KNN <span id="navKnn">—</span></div>
+    <div class="nav-pill nav-ensemble">Ensemble <span id="navEns">—</span></div>
+  </div>
+  <div class="nav-right">
+    <span class="nav-user">👤 {{ user }}</span>
+    <a href="/logout" class="nav-logout">Sign out</a>
+  </div>
+</nav>
+
+<main class="main">
+  <!-- Search -->
+  <section class="search-section">
+    <div class="search-hero">
+      <div class="badge">SVM + KNN · 1,200 account dataset</div>
+      <h1>Instagram Fake Account Detector</h1>
+      <p>Enter any Instagram username to run SVM & KNN classification on 15 profile features</p>
+    </div>
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <span class="at">@</span>
+        <input type="text" id="usernameInput" placeholder="instagram_username" autocomplete="off" spellcheck="false">
+        <button class="clear-btn" id="clearBtn" onclick="clearInput()" style="display:none">✕</button>
+      </div>
+      <button class="analyze-btn" id="analyzeBtn" onclick="analyze()">
+        <svg id="btnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span id="btnText">Analyze</span>
+      </button>
+    </div>
+    <p class="search-hint">Public accounts return live data · Private accounts use profile-level data only</p>
+  </section>
+
+  <!-- Empty state -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-rings">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="empty-icon-inner">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+    </div>
+    <p class="empty-title">Ready to analyze</p>
+    <p class="empty-sub">Enter a username above to run ML classification</p>
+    <div class="empty-features">
+      <span>✦ SVM classifier</span><span>✦ KNN classifier</span><span>✦ 15 features</span><span>✦ Signal breakdown</span>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <section id="resultsSection" class="results-section hidden">
+
+    <!-- Verdict card -->
+    <div class="verdict-card" id="verdictCard">
+      <div class="verdict-left">
+        <div class="verdict-handle" id="verdictHandle">@<span id="vUsername"></span></div>
+        <div class="verdict-label" id="verdictLabel">—</div>
+        <div class="verdict-reason" id="verdictReason">—</div>
+        <div class="model-pills">
+          <div class="model-pill"><span class="pill-name">SVM</span><span class="pill-val" id="svmVal">—</span></div>
+          <div class="model-pill"><span class="pill-name">KNN</span><span class="pill-val" id="knnVal">—</span></div>
+          <div class="model-pill pill-ensemble"><span class="pill-name">Ensemble</span><span class="pill-val" id="ensVal">—</span></div>
+        </div>
+      </div>
+      <div class="score-wrap">
+        <svg class="score-svg" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="white" stroke-width="8"
+                  stroke-dasharray="314.16" stroke-dashoffset="314.16"
+                  stroke-linecap="round" transform="rotate(-90 60 60)" id="scoreArc"/>
+        </svg>
+        <div class="score-inner">
+          <div class="score-num" id="scoreNum">0</div>
+          <div class="score-label">risk score</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Model stats strip -->
+    <div class="stats-strip" id="statsStrip">
+      <div class="stat-item"><div class="stat-label">SVM accuracy</div><div class="stat-val" id="svmAcc">—</div></div>
+      <div class="stat-item"><div class="stat-label">SVM ROC-AUC</div><div class="stat-val" id="svmAuc">—</div></div>
+      <div class="stat-item"><div class="stat-label">KNN accuracy</div><div class="stat-val" id="knnAcc">—</div></div>
+      <div class="stat-item"><div class="stat-label">KNN ROC-AUC</div><div class="stat-val" id="knnAuc">—</div></div>
+      <div class="stat-item"><div class="stat-label">Dataset size</div><div class="stat-val" id="dsSize">—</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="attributes">Profile Attributes</button>
+      <button class="tab" data-tab="signals">Signal Analysis</button>
+      <button class="tab" data-tab="howit">How It Works</button>
+    </div>
+
+    <!-- Attributes -->
+    <div id="tab-attributes" class="tab-panel active">
+      <div class="attr-grid" id="attrGrid"></div>
+    </div>
+
+    <!-- Signals -->
+    <div id="tab-signals" class="tab-panel">
+      <div class="signals-header">
+        <div class="signals-legend">
+          <span class="leg-dot red"></span>Strong fake signal
+          <span class="leg-dot yellow" style="margin-left:14px"></span>Minor flag
+          <span class="leg-dot green" style="margin-left:14px"></span>Authentic signal
+        </div>
+      </div>
+      <div id="signalsList"></div>
+    </div>
+
+    <!-- How it works -->
+    <div id="tab-howit" class="tab-panel">
+      <div class="how-grid" id="howSteps"></div>
+    </div>
+
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

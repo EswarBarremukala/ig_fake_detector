@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — IG Fake Detector</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#080b12;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff}
+.bg{position:fixed;inset:0;z-index:0}
+.bg-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(99,102,241,.18) 1px,transparent 1px);background-size:28px 28px}
+.bg-glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 50% 50%,rgba(99,102,241,.13) 0%,transparent 70%)}
+.wrap{position:relative;z-index:1;width:100%;max-width:420px;padding:20px 16px;animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:30px;font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(99,102,241,.4)}
+.logo-icon svg{width:20px;height:20px;color:#fff}
+.card{background:rgba(255,255,255,.038);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:36px 32px;backdrop-filter:blur(24px)}
+h1{font-family:'Syne',sans-serif;font-size:27px;font-weight:800;margin-bottom:6px}
+.sub{font-size:14px;color:rgba(255,255,255,.4);margin-bottom:28px}
+.alert{border-radius:11px;padding:11px 14px;font-size:13px;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.alert-err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.22);color:#fca5a5}
+.alert-ok{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.22);color:#86efac}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.42);margin-bottom:7px}
+.field input{width:100%;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:12px 15px;color:#fff;font-family:'DM Sans',sans-serif;font-size:14.5px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input::placeholder{color:rgba(255,255,255,.18)}
+.field input:focus{border-color:rgba(99,102,241,.65);box-shadow:0 0 0 3px rgba(99,102,241,.13)}
+.btn{width:100%;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:11px;padding:13px;color:#fff;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;transition:opacity .2s,transform .15s;box-shadow:0 4px 22px rgba(99,102,241,.38)}
+.btn:hover{opacity:.88;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.switch{text-align:center;margin-top:22px;font-size:13px;color:rgba(255,255,255,.35)}
+.switch a{color:#818cf8;text-decoration:none;font-weight:500}
+.switch a:hover{text-decoration:underline}
+.strength{display:flex;gap:4px;margin-top:6px}
+.strength span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.1);transition:background .3s}
+</style>
+</head>
+<body>
+<div class="bg"><div class="bg-dots"></div><div class="bg-glow"></div></div>
+<div class="wrap">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+    </div>
+    IG Fake Detector
+  </div>
+  <div class="card">
+    <h1>Create account</h1>
+    <p class="sub">Start detecting fake Instagram accounts using ML</p>
+    {% if error %}
+    <div class="alert alert-err">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      {{ error }}
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-ok">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      {{ success }} <a href="/login" style="color:#4ade80;margin-left:6px">Sign in →</a>
+    </div>
+    {% endif %}
+    <form method="POST">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="choose_a_username" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" id="pw" placeholder="min 6 characters" required autocomplete="new-password" oninput="strength(this.value)">
+        <div class="strength"><span id="s1"></span><span id="s2"></span><span id="s3"></span><span id="s4"></span></div>
+      </div>
+      <div class="field">
+        <label>Confirm password</label>
+        <input type="password" name="confirm" placeholder="••••••••" required autocomplete="new-password">
+      </div>
+      <button type="submit" class="btn">Create account →</button>
+    </form>
+    <p class="switch">Already have an account? <a href="/login">Sign in</a></p>
+  </div>
+</div>
+<script>
+function strength(v){
+  const bars=[s1,s2,s3,s4];
+  const colors=['#ef4444','#f97316','#eab308','#22c55e'];
+  let sc=0;
+  if(v.length>=6)sc++;if(v.length>=10)sc++;
+  if(/[A-Z]/.test(v)&&/[0-9]/.test(v))sc++;
+  if(/[^a-zA-Z0-9]/.test(v))sc++;
+  bars.forEach((b,i)=>{b.style.background=i<sc?colors[sc-1]:'rgba(255,255,255,.1)';});
+}
+</script>
+</body>
+</html>

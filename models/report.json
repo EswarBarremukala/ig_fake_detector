@@ -1,0 +1,116 @@
+{
+  "svm": {
+    "accuracy": 0.9958,
+    "roc_auc": 1.0,
+    "cv_accuracy": 0.9958,
+    "best_params": {
+      "C": 10,
+      "gamma": "scale",
+      "kernel": "rbf"
+    },
+    "confusion_matrix": [
+      [
+        120,
+        0
+      ],
+      [
+        1,
+        119
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9917355371900827,
+        "recall": 1.0,
+        "f1-score": 0.995850622406639,
+        "support": 120.0
+      },
+      "1": {
+        "precision": 1.0,
+        "recall": 0.9916666666666667,
+        "f1-score": 0.99581589958159,
+        "support": 120.0
+      },
+      "accuracy": 0.9958333333333333,
+      "macro avg": {
+        "precision": 0.9958677685950413,
+        "recall": 0.9958333333333333,
+        "f1-score": 0.9958332609941145,
+        "support": 240.0
+      },
+      "weighted avg": {
+        "precision": 0.9958677685950412,
+        "recall": 0.9958333333333333,
+        "f1-score": 0.9958332609941145,
+        "support": 240.0
+      }
+    }
+  },
+  "knn": {
+    "accuracy": 0.9875,
+    "roc_auc": 0.9993,
+    "cv_accuracy": 0.9927,
+    "best_params": {
+      "metric": "manhattan",
+      "n_neighbors": 11,
+      "weights": "uniform"
+    },
+    "confusion_matrix": [
+      [
+        120,
+        0
+      ],
+      [
+        3,
+        117
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.975609756097561,
+        "recall": 1.0,
+        "f1-score": 0.9876543209876543,
+        "support": 120.0
+      },
+      "1": {
+        "precision": 1.0,
+        "recall": 0.975,
+        "f1-score": 0.9873417721518988,
+        "support": 120.0
+      },
+      "accuracy": 0.9875,
+      "macro avg": {
+        "precision": 0.9878048780487805,
+        "recall": 0.9875,
+        "f1-score": 0.9874980465697765,
+        "support": 240.0
+      },
+      "weighted avg": {
+        "precision": 0.9878048780487805,
+        "recall": 0.9875,
+        "f1-score": 0.9874980465697765,
+        "support": 240.0
+      }
+    }
+  },
+  "features": [
+    "followers",
+    "following",
+    "post_count",
+    "follower_ratio",
+    "avg_likes",
+    "avg_comments",
+    "engagement_rate",
+    "account_age_days",
+    "username_suspicion_score",
+    "has_biography",
+    "has_profile_pic",
+    "has_full_name",
+    "has_external_url",
+    "is_private",
+    "is_verified"
+  ],
+  "dataset_size": 1200,
+  "train_size": 960,
+  "test_size": 240
+}
