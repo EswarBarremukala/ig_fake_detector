@@ -103,3 +103,4 @@ Open http://localhost:5000 in your browser.
 - Live Instagram data fetched via `instaloader` (public accounts only)
 - Falls back to simulated data if fetch fails or account is private
 - Models retrain in ~30 seconds: `python train_models.py`
+"# ig_fake_detector" 
